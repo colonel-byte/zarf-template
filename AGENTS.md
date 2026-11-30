@@ -18,7 +18,7 @@ grep -rn 'OWNER/REPO\|PKGNAME\|TEMPLATE:' . --exclude-dir=.git
 
 - Labels the renovate config adds do not exist yet: `gh label create renovate/oci; gh label create renovate/action`.
 - Secrets: `COSIGN_KEY`, `COSIGN_PASS`, `DOCKER_HUB_USER`, `DOCKER_HUB_TOKEN` - these should be org-level Actions secrets already; the callers use `secrets: inherit`.
-- Install the hosted Renovate app on the repo; `renvote.yml` only fires on its PRs (`github.actor == 'renovate[bot]'`).
+- Renovate is self-hosted via [`renovate.yaml`](.github/workflows/renovate.yaml) and needs the `RELEASE_PLEASE_GITHUB_APP_ID` / `RELEASE_PLEASE_GITHUB_APP_SECRET` secrets (org-level, same app as the other repos); `renvote.yml` fires on its PRs, gated on the `renovate/` branch prefix.
 - First run: push to `main` -> `release.yml` publishes `ghcr.io/colonel-byte/zarf/PKGNAME` -> verify with `zarf package pull oci://... --key <cosign.pub>` -> wait for the first renovate PR and confirm renvote pushes the find-images commit.
 
 Delete this whole section once it is done.

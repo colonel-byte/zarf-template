@@ -8,7 +8,9 @@ on:
 
 jobs:
   resources:
-    if: ${{ github.actor == 'renovate[bot]' }}
+    # self-hosted renovate (renovate.yaml) opens PRs as the app's bot, not renovate[bot],
+    # so the branch prefix is the reliable half of this gate
+    if: ${{ github.actor == 'renovate[bot]' || startsWith(github.head_ref, 'renovate/') }}
     # TEMPLATE: check colonel-byte/.github main for a newer commit SHA to pin
     uses: colonel-byte/.github/.github/workflows/zarf-renvote.yml@c954f94fa40f19170ff353c512ff67c3f50a5ef6 # main
     permissions:
