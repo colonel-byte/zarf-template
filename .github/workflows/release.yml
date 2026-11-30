@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   release:
-    # TEMPLATE: pin @main to a full SHA once colonel-byte/.github is pushed
+    # TEMPLATE: check colonel-byte/.github main for a newer commit SHA to pin
     uses: colonel-byte/.github/.github/workflows/zarf-release.yml@c954f94fa40f19170ff353c512ff67c3f50a5ef6 #main
     permissions:
       contents: read

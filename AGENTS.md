@@ -12,7 +12,7 @@ grep -rn 'OWNER/REPO\|PKGNAME\|TEMPLATE:' . --exclude-dir=.git
 
 - **`OWNER/REPO`** - the new repository's slug: the `org.opencontainers.image.source` annotation in `zarf.yaml`, and the chart refs if the chart lives in this org.
 - **`PKGNAME`** - the package's short name: `metadata.name`, the `PKGNAME-images` / `PKGNAME-chart` component names, `common/zarf.yaml`, `pkg=` in [`.github/hack/zarf.sh`](.github/hack/zarf.sh), and `package: zarf/PKGNAME` in [`.github/workflows/clean-images.yml`](.github/workflows/clean-images.yml). The component names and the hack script's `pkg` must agree - the yq splice finds components by `<pkg>-images` / `<pkg>-chart`.
-- **`TEMPLATE:`** comments - the decisions that cannot be templated: the chart's OCI url and renovate annotations, the flavors list (hack script and release caller both), the README prose sections, and pinning each workflow's `uses: colonel-byte/.github/...@main` to a full SHA.
+- **`TEMPLATE:`** comments - the decisions that cannot be templated: the chart's OCI url and renovate annotations, the flavors list (hack script and release caller both), the README prose sections, and each workflow's pinned `uses: colonel-byte/.github/...@<sha>` - check that repo's `main` for a newer commit SHA.
 
 **Placeholders are only half of it.** A template copies files, not settings:
 
