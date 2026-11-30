@@ -1,0 +1,16 @@
+---
+name: Populate Renovate resources
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  resources:
+    if: ${{ github.actor == 'renovate[bot]' }}
+    # TEMPLATE: pin @main to a full SHA once colonel-byte/.github is pushed
+    uses: colonel-byte/.github/.github/workflows/zarf-renvote.yml@c954f94fa40f19170ff353c512ff67c3f50a5ef6 # main
+    permissions:
+      contents: write
+      id-token: write # needed for keyless signing

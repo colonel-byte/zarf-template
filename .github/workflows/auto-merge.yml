@@ -1,0 +1,16 @@
+---
+name: Auto-merge bots
+
+on:
+  pull_request_target:
+    branches:
+      - main
+
+permissions:
+  pull-requests: write
+  contents: write
+
+jobs:
+  dependabot:
+    # TEMPLATE: pin @main to a full SHA once colonel-byte/.github is pushed
+    uses: colonel-byte/.github/.github/workflows/auto-merge.yml@c954f94fa40f19170ff353c512ff67c3f50a5ef6 #main
